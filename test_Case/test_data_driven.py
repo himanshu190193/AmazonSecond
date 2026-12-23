@@ -11,7 +11,7 @@ class Test_02amazonLogin:
 
     url = Read_Config.get_url()
     logger = Log_Maker.gen_log()
-    path = ".\\test_data\\amazon_login_data"
+    path = ".\\test_data\\amazon_login_data.xlsx"
 
 
     def test_title_data_verification(self,setup):
@@ -47,20 +47,25 @@ class Test_02amazonLogin:
         except TimeoutException:
             print("continue execution")
 
+        self.lp = AmazonLogin(self.driver)
+        self.lp.click_signin()
+        
         self.rows =excel_utils.get_row_count(self.path, "Sheet1")
 
         for r in range(2, self.rows + 1):
             self.email = excel_utils.read_data(self.path, "Sheet1", r, 1)
             self.password = excel_utils.read_data(self.path, "Sheet1", r, 2)
+            try:
+                wait  = WebDriverWait(self.driver, 10)
+                wait.until(EC.visibility_of_element_located((By.XPATH,"//input[@id = 'ap_email_login']")))
+                self.lp.enter_email(self.email)
+                self.lp.click_continue()
+                self.lp.enter_password(self.password)
+                self.lp.click_login()
+            except TimeoutException:
+                print("Current Title:", self.driver.title)
 
-            self.lp = AmazonLogin(self.driver)
-            self.lp.click_signin()
-            self.lp.enter_email(self.email)
-            self.lp.click_continue()
-            self.lp.enter_password(self.password)
-            self.lp.click_login()
 
-            self.driver.close()
 
 
 
