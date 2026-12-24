@@ -19,3 +19,15 @@ class Read_Config:
         password = config.get("Amazon Login Info", "password")
         return password
 
+    @staticmethod
+    def get_search_text():
+        text = config.get("Amazon Login Info", "text")
+        return text
+
+    @staticmethod
+    def get_search_text2():
+        text2 = config.get("Amazon Login Info", "text2")
+        return text2
+
+
+

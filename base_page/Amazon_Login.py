@@ -12,10 +12,15 @@ class AmazonLogin:
         self.driver = driver
 
     def click_signin(self):
-        self.driver.find_element(By.XPATH, self.btn_signin).click()
+        element = self.driver.find_element(By.XPATH, self.btn_signin)
+        element.click()
+
 
     def enter_email(self, email):
-        self.driver.find_element(By.XPATH, self.textbox_email).send_keys(email)
+        element = self.driver.find_element(By.XPATH, self.textbox_email)
+        element.send_keys(email)
+
+
 
     def click_continue(self):
         self.driver.find_element(By.CSS_SELECTOR, self.btn_continue).click()

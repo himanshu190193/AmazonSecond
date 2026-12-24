@@ -5,24 +5,25 @@ from selenium import webdriver
 def pytest_addoption(parser):
     parser.addoption("--browser", action="store", default="chrome",
                      help="specify the browser : chrome or firefox or edge")
-@pytest.fixture
+@pytest.fixture(scope="class")
 def browser(request):
     return request.config.getoption("--browser")
 
-@pytest.fixture
+@pytest.fixture(scope="class")
 def setup(browser):
-    global driver
     if browser == "chrome":
         driver = webdriver.Chrome()
-        return driver
+
+
     elif browser == "firefox":
         driver = webdriver.Firefox()
-        return driver
+
     elif browser == "edge":
         driver = webdriver.Edge()
-        return driver
+
     else:
         raise Exception("Unknown browser")
+
     return driver
 
 

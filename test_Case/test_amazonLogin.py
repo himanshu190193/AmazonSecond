@@ -6,8 +6,12 @@ from selenium.webdriver.support import expected_conditions as EC
 from base_page.Amazon_Login import AmazonLogin
 from utilities.read_properties import Read_Config
 from utilities.custom_logger import Log_Maker
-class Test_amazonLogin:
+import pytest
+from selenium.webdriver.remote.webdriver import WebDriver
 
+
+class Test_amazonLogin:
+    driver: WebDriver
     url = Read_Config.get_url()
     email = Read_Config.get_email()
     password = Read_Config.get_password()
@@ -33,6 +37,7 @@ class Test_amazonLogin:
         if act_title == exp_title:
             assert True
             print(act_title)
+            print(self.driver.current_url)
             self.driver.save_screenshot(".\\screenshots\\screenshot.png")
         else:
             assert False
@@ -54,7 +59,12 @@ class Test_amazonLogin:
         self.lp.enter_password(self.password)
         self.lp.click_login()
 
+        field = self.driver.find_element(By.XPATH,"//input[@id = 'twotabsearchtextbox']")
+        assert field.is_displayed()
+
         self.driver.close()
+
+
 
 
 
